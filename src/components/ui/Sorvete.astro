@@ -1,0 +1,136 @@
+---
+/**
+ * Ilustração de sorvete em SVG, usada como imagem provisória enquanto não há fotos reais.
+ * Fica decorativa (aria-hidden) a menos que receba `label`.
+ */
+interface Props {
+  /** [bola de baixo, bola de cima] */
+  cores: readonly [string, string] | [string, string];
+  formato?: 'casquinha' | 'copinho';
+  cereja?: boolean;
+  /** Cor do granulado sobre a bola de cima (opcional) */
+  granulado?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  cores,
+  formato = 'casquinha',
+  cereja = false,
+  granulado,
+  label,
+  class: className,
+} = Astro.props;
+const [baixo, cima] = cores;
+
+// IDs únicos por instância (vários sorvetes na mesma página)
+const id = `casq-${Math.random().toString(36).slice(2, 9)}`;
+
+const bordaBaixo = [62, 81, 100, 119, 138];
+const bordaCima = [70, 85, 100, 115, 130];
+const pontos = [
+  [84, 56, -30],
+  [104, 48, 20],
+  [118, 62, 60],
+  [92, 72, -70],
+  [112, 80, 10],
+  [78, 76, 40],
+] as const;
+const tracos = Array.from({ length: 10 }, (_, i) => 30 + i * 16);
+---
+
+<svg
+  viewBox="0 0 200 240"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  {...(label
+    ? { role: 'img', 'aria-label': label }
+    : { 'aria-hidden': 'true', focusable: 'false' })}
+>
+  <ellipse cx="100" cy="232" rx="46" ry="6" fill="#3d2218" opacity="0.12"></ellipse>
+  {formato === 'casquinha' ? (
+    <g>
+      <clipPath id={id}>
+        <path d="M60 128 H140 L104 228 Q100 236 96 228 Z" />
+      </clipPath>
+      <path d="M60 128 H140 L104 228 Q100 236 96 228 Z" fill="#eab06a" />
+      <g clip-path={`url(#${id})`} stroke="#c98a42" stroke-width="3" opacity="0.8">
+        {tracos.map((x) => (
+          <>
+            <line x1={x} y1="120" x2={x + 60} y2="240" />
+            <line x1={x + 60} y1="120" x2={x} y2="240" />
+          </>
+        ))}
+      </g>
+    </g>
+  ) : (
+    <g>
+      <path d="M50 138 H150 L137 220 Q135 230 125 230 H75 Q65 230 63 220 Z" fill="#fff" />
+      <path d="M53 156 H147 L144 176 H56 Z" fill="#f85d97" />
+      <path d="M58 190 H142 L140 202 H60 Z" fill="#ffb8d2" />
+      <path
+        d="M50 138 H150 L137 220 Q135 230 125 230 H75 Q65 230 63 220 Z"
+        fill="none"
+        stroke="#3d2218"
+        stroke-opacity="0.12"
+        stroke-width="2"
+      />
+    </g>
+  )}
+  <g fill={baixo}>
+    <circle cx="100" cy="112" r="44"></circle>
+    {bordaBaixo.map((x) => (
+      <circle cx={x} cy="136" r="13" />
+    ))}
+  </g>
+  <g fill={cima}>
+    <circle cx="100" cy="68" r="38"></circle>
+    {bordaCima.map((x) => (
+      <circle cx={x} cy="90" r="10" />
+    ))}
+  </g>
+  <ellipse
+    cx="82"
+    cy="52"
+    rx="11"
+    ry="6"
+    fill="#fff"
+    opacity="0.5"
+    transform="rotate(-30 82 52)"
+  ></ellipse>
+  <ellipse
+    cx="78"
+    cy="102"
+    rx="9"
+    ry="5"
+    fill="#fff"
+    opacity="0.35"
+    transform="rotate(-30 78 102)"
+  ></ellipse>
+  {granulado &&
+    pontos.map(([x, y, r]) => (
+      <rect
+        x={x}
+        y={y}
+        width="9"
+        height="3.5"
+        rx="1.75"
+        fill={granulado}
+        transform={`rotate(${r} ${x + 4.5} ${y + 1.75})`}
+      />
+    ))}
+  {cereja && (
+    <g>
+      <path
+        d="M104 24 Q108 10 120 6"
+        fill="none"
+        stroke="#2f7a3d"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <circle cx="102" cy="30" r="11" fill="#e0234e" />
+      <circle cx="98" cy="26" r="3" fill="#fff" opacity="0.6" />
+    </g>
+  )}
+</svg>

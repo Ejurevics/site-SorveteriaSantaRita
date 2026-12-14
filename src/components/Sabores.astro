@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { categorias, sabores, type Categoria } from '../data/sabores';
+import Sorvete from './ui/Sorvete.astro';
+
+const fundo: Record<Categoria, string> = {
+  frutas: 'bg-morango-100',
+  cremes: 'bg-cacau-100',
+  especiais: 'bg-menta-100',
+};
+const etiqueta: Record<Categoria, string> = {
+  frutas: 'bg-morango-100 text-morango-800',
+  cremes: 'bg-cacau-100 text-cacau-800',
+  especiais: 'bg-menta-100 text-menta-800',
+};
+
+const filtros = [
+  { valor: 'todos', rotulo: 'Todos' },
+  ...Object.entries(categorias).map(([valor, rotulo]) => ({ valor, rotulo })),
+];
+---
+
+<section id="sabores" aria-labelledby="sabores-titulo" class="bg-white py-16 sm:py-24">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-extrabold tracking-[0.2em] text-morango-700 uppercase">Cardápio</p>
+      <h2 id="sabores-titulo" class="heading-display mt-3 text-4xl text-cacau-950 sm:text-5xl">
+        Escolha o seu sabor
+      </h2>
+      <p class="mt-4 text-lg text-cacau-700">
+        Frutas, cremes e especialidades da casa. Os sabores variam conforme a estação: pergunte no
+        balcão o que tem de novidade.
+      </p>
+    </div>
+
+    <!-- Filtros: só aparecem com JavaScript ativo (sem JS, todos os sabores ficam visíveis) -->
+    <div
+      role="group"
+      aria-label="Filtrar sabores por categoria"
+      class="mt-8 flex flex-wrap justify-center gap-2"
+      data-filtros
+      hidden
+    >
+      {filtros.map((f, i) => (
+        <button
+          type="button"
+          data-filtro={f.valor}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 rounded-full border-2 border-morango-200 px-5 py-2 text-sm font-bold text-cacau-800 transition-colors hover:border-morango-500 aria-pressed:border-morango-600 aria-pressed:bg-morango-600 aria-pressed:text-white"
+        >
+          {f.rotulo}
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filtro-status></p>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3" data-lista-sabores>
+      {sabores.map((s) => (
+        <li data-categoria={s.categoria}>
+          <article class="group flex h-full flex-col overflow-hidden rounded-3xl bg-baunilha-50 ring-1 ring-cacau-900/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-morango-900/10">
+            <div class:list={['relative aspect-square sm:aspect-[4/3]', fundo[s.categoria]]}>
+              {s.foto ? (
+                <Image
+                  src={s.foto}
+                  alt={s.fotoAlt ?? `Sorvete de ${s.nome}`}
+                  widths={[240, 400, 600]}
+                  sizes="(min-width: 1024px) 352px, 50vw"
+                  class="size-full object-cover"
+                />
+              ) : (
+                <Sorvete
+                  cores={s.cores}
+                  granulado={s.granulado}
+                  cereja={s.cereja}
+                  formato={s.categoria === 'cremes' ? 'copinho' : 'casquinha'}
+                  class="absolute inset-0 m-auto h-[85%] w-auto transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"
+                />
+              )}
+            </div>
+            <div class="flex flex-1 flex-col p-4 sm:p-6">
+              <p>
+                <span
+                  class:list={[
+                    'inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold',
+                    etiqueta[s.categoria],
+                  ]}
+                >
+                  {categorias[s.categoria]}
+                </span>
+              </p>
+              <h3 class="heading-display mt-2 text-lg text-cacau-950 sm:text-2xl">{s.nome}</h3>
+              <p class="mt-1 text-sm text-cacau-700 sm:text-base">{s.descricao}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const grupo = document.querySelector<HTMLElement>('[data-filtros]');
+  const lista = document.querySelector<HTMLElement>('[data-lista-sabores]');
+  const status = document.querySelector<HTMLElement>('[data-filtro-status]');
+
+  if (grupo && lista) {
+    grupo.hidden = false;
+    const botoes = [...grupo.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const itens = [...lista.querySelectorAll<HTMLElement>('[data-categoria]')];
+
+    grupo.addEventListener('click', (e) => {
+      const botao = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
+      if (!botao) return;
+      const filtro = botao.dataset.filtro;
+      for (const b of botoes) b.setAttribute('aria-pressed', String(b === botao));
+      let visiveis = 0;
+      for (const item of itens) {
+        const mostrar = filtro === 'todos' || item.dataset.categoria === filtro;
+        item.hidden = !mostrar;
+        if (mostrar) visiveis++;
+      }
+      if (status) {
+        status.textContent = `${visiveis} ${visiveis === 1 ? 'sabor' : 'sabores'}: ${botao.textContent?.trim()}`;
+      }
+    });
+  }
+</script>
