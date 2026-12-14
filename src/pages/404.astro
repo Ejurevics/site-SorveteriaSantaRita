@@ -1,0 +1,52 @@
+---
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página que você procurou não existe ou mudou de endereço."
+  noindex
+>
+  <section
+    aria-labelledby="titulo-404"
+    class="flex min-h-[80vh] items-center bg-linear-to-b from-morango-100 to-menta-100 pt-24 pb-24"
+  >
+    <div class="container-site max-w-xl text-center">
+      <!-- Sorvete derretido -->
+      <svg viewBox="0 0 200 140" class="mx-auto h-32 w-auto" aria-hidden="true" focusable="false">
+        <path
+          d="M30 110 Q20 90 50 86 Q60 60 100 64 Q140 58 150 86 Q182 88 170 110 Q180 130 140 126 Q100 136 60 126 Q20 130 30 110 Z"
+          fill="#ff8ab4"
+        ></path>
+        <circle cx="70" cy="128" r="6" fill="#ff8ab4"></circle>
+        <circle cx="150" cy="132" r="4" fill="#ff8ab4"></circle>
+        <ellipse cx="84" cy="84" rx="12" ry="5" fill="#fff" opacity="0.5"></ellipse>
+        <path d="M118 70 L170 20 L182 34 L132 80 Z" fill="#eab06a"></path>
+        <circle cx="86" cy="100" r="3.5" fill="#3d2218"></circle>
+        <circle cx="112" cy="100" r="3.5" fill="#3d2218"></circle>
+        <path
+          d="M90 114 Q99 108 108 114"
+          stroke="#3d2218"
+          stroke-width="3"
+          fill="none"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+      <p class="heading-display mt-4 text-7xl text-morango-600">404</p>
+      <h1 id="titulo-404" class="heading-display mt-2 text-3xl text-cacau-950 sm:text-4xl">
+        Ops! Esse sabor derreteu
+      </h1>
+      <p class="mt-4 text-lg text-cacau-700">
+        A página que você procurou não existe ou mudou de endereço. Mas a sorveteria continua aqui.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/" tamanho="lg">
+          <Icon name="house" size={20} />
+          Voltar ao início
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

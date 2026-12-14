@@ -1,0 +1,78 @@
+---
+import { enderecoCompleto, sorveteria } from '../data/sorveteria';
+import { linkWhatsApp } from '../lib/whatsapp';
+import Logo from './Logo.astro';
+import BrandIcon from './ui/BrandIcon.astro';
+import Icon from './ui/Icon.astro';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="relative bg-cacau-950 pb-24 text-baunilha-100 sm:pb-10">
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1440 60"
+    preserveAspectRatio="none"
+    class="absolute inset-x-0 -top-px h-8 w-full fill-menta-100 sm:h-12"
+  >
+    <path d="M0 0 H1440 V20 C 1320 60 1200 10 1080 34 S 840 60 720 30 S 480 0 360 30 S 120 60 0 24 Z"></path>
+  </svg>
+
+  <div class="container-site grid gap-10 pt-20 pb-12 md:grid-cols-3">
+    <div>
+      <Logo tom="claro" />
+      <p class="mt-4 max-w-xs text-baunilha-200">{sorveteria.chamada}.</p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-extrabold tracking-[0.2em] text-morango-200 uppercase">
+        Fale com a gente
+      </h2>
+      <ul class="mt-4 space-y-3">
+        <li>
+          <a
+            href={linkWhatsApp()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-3 rounded-lg hover:text-white hover:underline"
+          >
+            <BrandIcon name="whatsapp" size={20} />
+            <span>
+              WhatsApp {sorveteria.whatsapp.exibicao}
+              <span class="sr-only">(abre em nova aba)</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={sorveteria.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-3 rounded-lg hover:text-white hover:underline"
+          >
+            <BrandIcon name="instagram" size={20} />
+            <span>
+              @{sorveteria.instagram.usuario}
+              <span class="sr-only">no Instagram (abre em nova aba)</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-extrabold tracking-[0.2em] text-morango-200 uppercase">Endereço</h2>
+      <p class="mt-4 flex gap-3">
+        <Icon name="map-pin" size={20} class="mt-0.5 shrink-0" />
+        <span>{enderecoCompleto}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <p class="container-site py-6 text-sm text-baunilha-200">
+      © {ano}
+      {sorveteria.nome}. Feito com 🍦 em Santana de Parnaíba.
+    </p>
+  </div>
+</footer>
