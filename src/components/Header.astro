@@ -1,0 +1,123 @@
+---
+import { navegacao } from '../data/navegacao';
+import { linkWhatsApp } from '../lib/whatsapp';
+import Logo from './Logo.astro';
+import BrandIcon from './ui/BrandIcon.astro';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+---
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-morango-100 bg-baunilha-50/90 backdrop-blur-md">
+  <div class="container-site flex h-16 items-center justify-between gap-4">
+    <a href="/" class="shrink-0 rounded-lg" aria-label="Sorveteria Santa Rita: página inicial">
+      <Logo />
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {navegacao.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="rounded-full px-4 py-2 text-sm font-bold text-cacau-800 transition-colors hover:bg-morango-100 hover:text-morango-800"
+            >
+              {item.rotulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <Button
+        href={linkWhatsApp()}
+        variante="whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:inline-flex"
+        aria-label="Pedir pelo WhatsApp (abre em nova aba)"
+      >
+        <BrandIcon name="whatsapp" size={18} />
+        Pedir
+      </Button>
+
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full text-cacau-900 hover:bg-morango-100 md:hidden"
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        data-menu-toggle
+      >
+        <span class="sr-only" data-menu-label>
+          Abrir menu
+        </span>
+        <span data-icon-open>
+          <Icon name="menu" size={26} />
+        </span>
+        <span data-icon-close hidden>
+          <Icon name="x" size={26} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="menu-mobile"
+    aria-label="Principal (celular)"
+    class="border-t border-morango-100 bg-baunilha-50 md:hidden"
+    hidden
+    data-menu
+  >
+    <ul class="container-site flex flex-col py-3">
+      {navegacao.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block rounded-xl px-3 py-3 text-lg font-bold text-cacau-900 hover:bg-morango-100"
+          >
+            {item.rotulo}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (toggle && menu) {
+    const label = toggle.querySelector<HTMLElement>('[data-menu-label]');
+    const iconOpen = toggle.querySelector<HTMLElement>('[data-icon-open]');
+    const iconClose = toggle.querySelector<HTMLElement>('[data-icon-close]');
+
+    const setAberto = (aberto: boolean) => {
+      toggle.setAttribute('aria-expanded', String(aberto));
+      menu.hidden = !aberto;
+      if (label) label.textContent = aberto ? 'Fechar menu' : 'Abrir menu';
+      if (iconOpen) iconOpen.hidden = aberto;
+      if (iconClose) iconClose.hidden = !aberto;
+    };
+
+    toggle.addEventListener('click', () => {
+      setAberto(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Fecha ao escolher um link, ao apertar Esc e ao passar para o layout desktop
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setAberto(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setAberto(false);
+        toggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => {
+      if (e.matches) setAberto(false);
+    });
+  }
+</script>

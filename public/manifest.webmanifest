@@ -1,0 +1,13 @@
+{
+  "name": "Sorveteria Santa Rita",
+  "short_name": "Santa Rita",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fffbf3",
+  "theme_color": "#ffdce9",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
