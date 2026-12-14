@@ -1,0 +1,90 @@
+---
+/**
+ * Ilustração provisória do Centro Histórico: igreja, casarões coloniais e a sorveteria de toldo listrado.
+ * [PREENCHER] Pode ser trocada por uma foto real da fachada ou da rua.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const listras = Array.from({ length: 8 }, (_, i) => 222 + i * 14);
+---
+
+<svg
+  viewBox="0 0 400 280"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect width="400" height="280" rx="28" fill="#dcf7ee"></rect>
+  <circle cx="330" cy="58" r="26" fill="#ffe066"></circle>
+  <ellipse cx="90" cy="54" rx="34" ry="12" fill="#fff" opacity="0.9"></ellipse>
+  <ellipse cx="118" cy="46" rx="22" ry="10" fill="#fff" opacity="0.9"></ellipse>
+
+  <!-- Igreja -->
+  <rect x="30" y="96" width="70" height="150" fill="#fffbf3"></rect>
+  <path d="M24 100 L65 66 L106 100 Z" fill="#fff4e2"></path>
+  <rect x="50" y="40" width="30" height="60" fill="#fffbf3"></rect>
+  <path d="M46 44 L65 22 L84 44 Z" fill="#c4623a"></path>
+  <path d="M65 8 V22 M59 13 H71" stroke="#7a4a35" stroke-width="3" stroke-linecap="round"></path>
+  <path d="M58 64 a7 7 0 0 1 14 0 V78 H58 Z" fill="#7a4a35"></path>
+  <path d="M52 246 V200 a13 13 0 0 1 26 0 V246 Z" fill="#7fdcbc"></path>
+  <circle cx="65" cy="140" r="9" fill="#ffe8c2" stroke="#e0a96d" stroke-width="3"></circle>
+  <rect x="30" y="96" width="70" height="6" fill="#ffe066"></rect>
+
+  <!-- Casarão azul -->
+  <rect x="104" y="140" width="108" height="106" fill="#b5d9f0"></rect>
+  <path d="M96 144 H220 L206 122 H110 Z" fill="#c4623a"></path>
+  <rect x="104" y="140" width="108" height="5" fill="#fffbf3"></rect>
+  {[118, 148, 178].map((x) => (
+    <path d={`M${x} 196 V170 a10 10 0 0 1 20 0 V196 Z`} fill="#fffbf3" />
+  ))}
+  {[118, 148, 178].map((x) => (
+    <path d={`M${x + 3} 196 V172 a7 7 0 0 1 14 0 V196 Z`} fill="#1c7a5e" />
+  ))}
+  <path d="M146 246 V212 a12 12 0 0 1 24 0 V246 Z" fill="#7a4a35"></path>
+
+  <!-- Sorveteria (toldo listrado) -->
+  <rect x="216" y="128" width="130" height="118" fill="#fff4e2"></rect>
+  <path d="M208 132 H354 L340 108 H222 Z" fill="#c4623a"></path>
+  <rect x="216" y="128" width="130" height="5" fill="#fffbf3"></rect>
+  <rect x="230" y="142" width="102" height="20" rx="10" fill="#cc2766"></rect>
+  <text
+    x="281"
+    y="156"
+    text-anchor="middle"
+    font-family="Fredoka Variable, sans-serif"
+    font-weight="600"
+    font-size="12"
+    fill="#fff"
+  >
+    SORVETES
+  </text>
+  <g>
+    {listras.map((x, i) => (
+      <rect x={x} y="170" width="14" height="20" fill={i % 2 ? '#fff' : '#f85d97'} />
+    ))}
+    {listras.map((x, i) => (
+      <path d={`M${x} 190 a7 7 0 0 0 14 0 Z`} fill={i % 2 ? '#fff' : '#f85d97'} />
+    ))}
+  </g>
+  <rect x="232" y="204" width="44" height="42" rx="4" fill="#b5edd9"></rect>
+  <path d="M290 246 V214 a12 12 0 0 1 24 0 V246 Z" fill="#1c7a5e"></path>
+  <!-- placa de casquinha -->
+  <path d="M254 214 L262 214 L258 230 Z" fill="#eab06a"></path>
+  <circle cx="258" cy="212" r="6" fill="#ff8ab4"></circle>
+
+  <!-- Casarão amarelo (cortado à direita) -->
+  <rect x="350" y="150" width="60" height="96" fill="#fff1a8"></rect>
+  <path d="M344 154 H410 V134 H356 Z" fill="#c4623a"></path>
+  <path d="M362 200 V176 a9 9 0 0 1 18 0 V200 Z" fill="#1c7a5e"></path>
+
+  <!-- Calçada de pedra -->
+  <rect x="0" y="246" width="400" height="34" fill="#e0c9a6"></rect>
+  {[20, 70, 120, 170, 220, 270, 320, 370].map((x) => (
+    <ellipse cx={x} cy="262" rx="18" ry="6" fill="#cdb38c" />
+  ))}
+</svg>

@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka/wght.css';
+@import '@fontsource-variable/nunito/wght.css';
+
+/*
+ * Tema da Sorveteria Santa Rita.
+ *
+ * [PREENCHER] O Instagram não deixa ver as cores da marca sem login, então esta é uma
+ * paleta provisória e alegre de sorveteria: morango (cor principal), menta, baunilha
+ * (fundos) e cacau (textos). Para trocar a identidade, basta mudar os valores abaixo.
+ * Os nomes das cores ficam iguais e o site inteiro acompanha a troca.
+ *
+ * Contraste (WCAG AA), conferido com os valores atuais:
+ * - texto branco sobre morango-600 ou mais escuro: >= 5:1 (botões)
+ * - cacau-700 sobre baunilha-50: ~7:1 (texto corrido); cacau-600: ~5,4:1 (texto secundário)
+ * - menta-800 sobre menta-100: ~6:1 (etiquetas de categoria)
+ */
+@theme {
+  --color-morango-50: #fff0f5;
+  --color-morango-100: #ffdce9;
+  --color-morango-200: #ffb8d2;
+  --color-morango-300: #ff8ab4;
+  --color-morango-400: #f85d97;
+  --color-morango-500: #e83e7d;
+  --color-morango-600: #cc2766;
+  --color-morango-700: #a91d53;
+  --color-morango-800: #861843;
+  --color-morango-900: #5e1230;
+
+  --color-menta-100: #dcf7ee;
+  --color-menta-200: #b5edd9;
+  --color-menta-300: #7fdcbc;
+  --color-menta-500: #2fae86;
+  --color-menta-700: #1c7a5e;
+  --color-menta-800: #155c47;
+
+  --color-limao-200: #fff1a8;
+  --color-limao-300: #ffe066;
+
+  --color-baunilha-50: #fffbf3;
+  --color-baunilha-100: #fff4e2;
+  --color-baunilha-200: #ffe8c2;
+
+  --color-cacau-100: #f3e1d0;
+  --color-cacau-600: #8f5b43;
+  --color-cacau-700: #7a4a35;
+  --color-cacau-800: #5a3526;
+  --color-cacau-900: #3d2218;
+  --color-cacau-950: #2a160e;
+
+  /* Verde do WhatsApp escurecido para o texto branco passar no AA (~5,4:1) */
+  --color-whatsapp: #107a37;
+  --color-whatsapp-dark: #0c5f2a;
+
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-flutuar: flutuar 6s ease-in-out infinite;
+
+  @keyframes flutuar {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa o header fixo ao navegar por âncoras */
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-baunilha-50 font-sans text-cacau-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-morango-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility heading-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}

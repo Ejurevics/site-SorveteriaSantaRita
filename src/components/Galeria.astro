@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { galeria } from '../data/galeria';
+import { sorveteria } from '../data/sorveteria';
+import BrandIcon from './ui/BrandIcon.astro';
+import Button from './ui/Button.astro';
+import Sorvete from './ui/Sorvete.astro';
+---
+
+<section id="galeria" aria-labelledby="galeria-titulo" class="py-16 sm:py-24">
+  <div class="container-site">
+    <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+      <div>
+        <p class="text-sm font-extrabold tracking-[0.2em] text-morango-700 uppercase">Galeria</p>
+        <h2 id="galeria-titulo" class="heading-display mt-3 text-4xl text-cacau-950 sm:text-5xl">
+          Momentos doces
+        </h2>
+      </div>
+      <Button
+        href={sorveteria.instagram.url}
+        variante="contorno"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver mais fotos no Instagram @${sorveteria.instagram.usuario} (abre em nova aba)`}
+      >
+        <BrandIcon name="instagram" size={18} />@{sorveteria.instagram.usuario}
+      </Button>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+      {galeria.map((item, i) => (
+        <li class:list={[i === 0 && 'col-span-2 md:row-span-2']}>
+          <figure
+            class:list={[
+              'relative h-full overflow-hidden rounded-3xl',
+              i === 0 ? 'min-h-64 sm:min-h-80' : 'min-h-40 sm:min-h-52',
+            ]}
+          >
+            {item.foto ? (
+              <Image
+                src={item.foto}
+                alt={item.alt}
+                widths={[320, 480, 720, 960]}
+                sizes={i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'}
+                class="absolute inset-0 size-full object-cover"
+              />
+            ) : (
+              <svg
+                viewBox="0 0 10 10"
+                preserveAspectRatio="none"
+                class="absolute inset-0 size-full"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="10" height="10" fill={item.cores[0]} />
+              </svg>
+            )}
+            {!item.foto && (
+              <Sorvete
+                cores={[item.cores[1], item.cores[2]]}
+                formato={item.formato}
+                cereja={i % 2 === 0}
+                label={item.alt.replace('[PREENCHER] ', 'Ilustração provisória: ')}
+                class="absolute inset-0 m-auto h-3/4 w-auto"
+              />
+            )}
+            <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-cacau-900 shadow-sm sm:text-sm">
+              {item.legenda}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

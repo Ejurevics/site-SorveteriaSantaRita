@@ -1,0 +1,67 @@
+---
+import { sorveteria } from '../data/sorveteria';
+import CentroHistorico from './ui/CentroHistorico.astro';
+import Icon from './ui/Icon.astro';
+import type { IconName } from './ui/icons';
+
+// Os três destaques vêm da bio do Instagram da sorveteria.
+const destaques: { icone: IconName; titulo: string; texto: string }[] = [
+  {
+    icone: 'heart',
+    titulo: `${sorveteria.anosDeHistoria} anos de sabor`,
+    texto: 'Uma variedade de sabores que atravessa gerações.',
+  },
+  {
+    icone: 'users',
+    titulo: 'Ambiente familiar',
+    texto: 'Lugar para ir com as crianças, os avós e os amigos.',
+  },
+  {
+    icone: 'sparkles',
+    titulo: 'Atendimento exclusivo',
+    texto: 'Cada cliente é recebido como quem é da casa.',
+  },
+];
+---
+
+<section id="sobre" aria-labelledby="sobre-titulo" class="py-16 sm:py-24">
+  <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="text-sm font-extrabold tracking-[0.2em] text-morango-700 uppercase">
+        Nossa história
+      </p>
+      <h2 id="sobre-titulo" class="heading-display mt-3 text-4xl text-cacau-950 sm:text-5xl">
+        Uma sorveteria de família entre casarões centenários
+      </h2>
+      <!-- [PREENCHER] Revisar a história com o dono: ano de fundação, quem fundou, curiosidades. -->
+      <div class="mt-6 space-y-4 text-lg text-cacau-700">
+        <p>
+          Há {sorveteria.anosDeHistoria} anos a Sorveteria Santa Rita adoça as tardes de quem passa
+          pelo Centro Histórico de Santana de Parnaíba. O que começou como um sonho de família virou
+          ponto de encontro de moradores e visitantes.
+        </p>
+        <p>
+          Entre as ruas de pedra, os casarões coloniais e a praça da Matriz, a gente serve sorvete
+          do jeito que a gente gosta: com ingredientes escolhidos com cuidado, muita variedade e
+          aquele atendimento que faz você querer voltar.
+        </p>
+      </div>
+    </div>
+
+    <div class="overflow-hidden rounded-[1.75rem] shadow-xl ring-4 shadow-menta-700/10 ring-white">
+      <CentroHistorico class="h-auto w-full" />
+    </div>
+  </div>
+
+  <ul class="container-site mt-12 grid gap-4 sm:grid-cols-3">
+    {destaques.map((d) => (
+      <li class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-morango-100">
+        <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-morango-100 text-morango-700">
+          <Icon name={d.icone} size={24} />
+        </span>
+        <h3 class="heading-display mt-4 text-xl text-cacau-950">{d.titulo}</h3>
+        <p class="mt-1 text-cacau-700">{d.texto}</p>
+      </li>
+    ))}
+  </ul>
+</section>
