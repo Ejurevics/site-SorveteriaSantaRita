@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Site estático servido por Cloudflare Workers (static assets), sem código de Worker.
+  "name": "site-sorveteria-santa-rita",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    // Usa dist/404.html com status 404 para rotas inexistentes
+    "not_found_handling": "404-page",
+  },
+  // [PREENCHER] Domínio próprio, quando houver. Descomente e ajuste:
+  // "routes": [
+  //   { "pattern": "sorveteriasantarita.com.br", "custom_domain": true },
+  //   { "pattern": "www.sorveteriasantarita.com.br", "custom_domain": true },
+  // ],
+}

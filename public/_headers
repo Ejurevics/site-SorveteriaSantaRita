@@ -1,0 +1,15 @@
+# Cabeçalhos aplicados pelo Cloudflare (Workers static assets).
+# A CSP de scripts/estilos vai em <meta>, gerada pelo Astro com hashes (astro.config.mjs).
+# Diretivas que só funcionam por cabeçalho (frame-ancestors) ficam aqui.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Arquivos com hash no nome: cache longo e imutável
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
