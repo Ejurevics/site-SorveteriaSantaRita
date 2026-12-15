@@ -78,7 +78,8 @@ src/
 ## Deploy
 
 Cloudflare Workers (static assets), pela integração Git (Workers Builds). Configuração em
-`wrangler.jsonc`. Passo a passo em [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
+`wrangler.jsonc`. Demo no ar em
+<https://site-sorveteriasantarita.enzoj.workers.dev>. Passo a passo em [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
 ## Licença
 
