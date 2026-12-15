@@ -9,17 +9,17 @@ de um Worker, sem código de servidor. O plano gratuito cobre esse uso.
 2. Autorize o app do Cloudflare no GitHub e libere o acesso ao repositório (privado) deste site.
 3. Configure:
 
-   | Campo             | Valor                                                              |
-   | ----------------- | ------------------------------------------------------------------ |
-   | Project name      | `site-sorveteria-santa-rita` (igual ao `name` do `wrangler.jsonc`) |
-   | Production branch | `main`                                                             |
-   | Build command     | `npm run build`                                                    |
-   | Deploy command    | `npx wrangler deploy`                                              |
-   | Root directory    | `/`                                                                |
+   | Campo             | Valor                                                            |
+   | ----------------- | ---------------------------------------------------------------- |
+   | Project name      | `site-sorveteriasantarita` (igual ao `name` do `wrangler.jsonc`) |
+   | Production branch | `main`                                                           |
+   | Build command     | `npm run build`                                                  |
+   | Deploy command    | `npx wrangler deploy`                                            |
+   | Root directory    | `/`                                                              |
 
 4. Em **Settings → Builds → Variables**, defina `NODE_VERSION` = `26` se o build reclamar da versão
    do Node (o build também lê o `.nvmrc`).
-5. Salve e faça o deploy. O site fica em `https://site-sorveteria-santa-rita.<sua-conta>.workers.dev`.
+5. Salve e faça o deploy. O site fica em `https://site-sorveteriasantarita.<subdominio>.workers.dev`.
 
 A partir daí, cada push na `main` publica uma nova versão. Para ter prévias das outras branches,
 ative **Builds for non-production branches** (cada branch ganha uma URL de prévia).
