@@ -2,7 +2,7 @@ import { sorveteria } from '../data/sorveteria';
 
 /** JSON-LD do tipo IceCreamShop (schema.org) para o SEO local. */
 export function jsonLdSorveteria(imagemUrl: string, siteUrl: string = sorveteria.site) {
-  const { endereco, geo } = sorveteria;
+  const { endereco } = sorveteria;
   const url = siteUrl.replace(/\/$/, '');
 
   return {
@@ -25,7 +25,6 @@ export function jsonLdSorveteria(imagemUrl: string, siteUrl: string = sorveteria
       postalCode: endereco.cep,
       addressCountry: 'BR',
     },
-    geo: { '@type': 'GeoCoordinates', latitude: geo.latitude, longitude: geo.longitude },
     openingHoursSpecification: sorveteria.horarios.map((h) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: h.dias,

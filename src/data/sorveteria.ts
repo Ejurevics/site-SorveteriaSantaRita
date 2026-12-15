@@ -44,41 +44,40 @@ export const sorveteria = {
   },
 
   whatsapp: {
-    /** [PREENCHER] Só dígitos: 55 + DDD + número. Este é um número fictício. */
-    numero: '5511900000000',
-    /** [PREENCHER] Como aparece no site */
-    exibicao: '(11) 90000-0000',
+    /** Só dígitos: 55 + DDD + número */
+    numero: '5511983548625',
+    /** Como aparece no site */
+    exibicao: '(11) 98354-8625',
     mensagemPadrao: 'Olá! Vim pelo site e quero fazer um pedido na Sorveteria Santa Rita. 🍦',
   },
 
-  /** [PREENCHER] Telefone no formato E.164 para o JSON-LD (pode ser o mesmo do WhatsApp) */
-  telefoneE164: '+5511900000000',
+  /** Telefone no formato E.164 para o JSON-LD (o mesmo do WhatsApp) */
+  telefoneE164: '+5511983548625',
 
   endereco: {
-    /** [PREENCHER] Rua e número */
-    logradouro: 'Rua [PREENCHER], 000',
+    logradouro: 'R. Bartolomeu Bueno da Silva, 50',
     bairro: 'Centro Histórico',
     cidade: 'Santana de Parnaíba',
     uf: 'SP',
-    /** [PREENCHER] */
-    cep: '06500-000',
+    cep: '06501-080',
   },
 
-  /** [PREENCHER] Coordenadas da loja (Google Maps → botão direito no ponto → copiar). Hoje: Centro Histórico. */
-  geo: { latitude: -23.4446, longitude: -46.9177 },
-
-  /** [PREENCHER] Horários reais (o Instagram tem um destaque "Horários") */
+  /** Aberto todos os dias. Os itens aparecem no site nesta ordem. */
   horarios: [
+    { rotulo: 'Segunda-feira', dias: ['Monday'], abre: '11:00', fecha: '19:00' },
     {
-      rotulo: 'Terça a sexta',
-      dias: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      abre: '12:00',
+      rotulo: 'Terça a quinta',
+      dias: ['Tuesday', 'Wednesday', 'Thursday'],
+      abre: '11:00',
       fecha: '20:00',
     },
-    { rotulo: 'Sábado e domingo', dias: ['Saturday', 'Sunday'], abre: '11:00', fecha: '21:00' },
+    {
+      rotulo: 'Sexta a domingo',
+      dias: ['Friday', 'Saturday', 'Sunday'],
+      abre: '11:00',
+      fecha: '21:00',
+    },
   ] satisfies Horario[],
-  /** [PREENCHER] Dia de folga */
-  fechado: 'Segunda-feira',
 
   /** [PREENCHER] Faixa de preço para o JSON-LD */
   faixaDePreco: '$',
