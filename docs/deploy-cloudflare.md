@@ -36,3 +36,14 @@ ative **Builds for non-production branches** (cada branch ganha uma URL de prév
 2. Descomente `routes` em `wrangler.jsonc` com o domínio.
 3. Atualize `site` em `astro.config.mjs` e em `src/data/sorveteria.ts`, mude `demo` para `false`
    e faça o push.
+
+## 4. Push na `main` não gera build
+
+Se um merge na `main` não aparece em **Deployments** (e o commit no GitHub não ganha check do
+Cloudflare), o Cloudflare não está recebendo os pushes. Aconteceu ao mudar o Worker de conta:
+
+1. Em <https://github.com/settings/installations>, abra **Cloudflare Workers and Pages → Configure**
+   e confirme que o repositório está liberado em **Repository access**.
+2. No Worker, em **Settings → Build → Git repository**, desconecte e conecte o repositório de novo
+   (branch `main`).
+3. Reconectar não refaz o último commit: o próximo push na `main` é que dispara o build.
